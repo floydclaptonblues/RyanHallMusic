@@ -49,6 +49,31 @@ body.page-videos .video-card .meta {
   white-space: nowrap;
 }
 
+body.page-videos .video-card > button .video-copy .flash-warning-label {
+  grid-column: 1 / -1;
+  padding: 12px;
+  margin: 14px 0 0;
+  border: 2px solid #8a3500;
+  background: #fff3cf;
+  color: #542000 !important;
+  text-shadow: none !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+body.page-videos .video-flash-warning {
+  margin: 16px;
+  padding: 16px;
+  border: 2px solid #8a3500;
+  background: #fff3cf;
+  color: #542000;
+  line-height: 1.5;
+}
+
+body.page-videos .video-flash-warning h3 { margin: 0; }
+body.page-videos .media-dialog { overflow-y: auto; }
+body.page-videos .media-dialog [hidden] { display: none; }
+
 body.page-videos .video-details {
   grid-area: details;
   display: grid;

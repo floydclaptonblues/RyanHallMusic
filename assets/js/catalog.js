@@ -1,5 +1,6 @@
 window.RYAN_CATALOG = {
   music: [
+    { slug: 'ice-castles-from-the-sun-i-feel-fine', title: 'Ice Castles From The Sun (I Feel Fine)', subtitle: 'Funky Guitar Remix · Original WAV', genre: 'Rock', file: 'assets/audio/ice-castles-from-the-sun-i-feel-fine.wav', duration: '5:19' },
     { slug: 'marigolds-fa-la-la', title: 'Marigolds (Fa La La)', subtitle: 'A song of voices, whistles, one synthesizer, and a nylon-string guitar', genre: 'Psychedelic Rock', file: 'songs/Marigolds_Fa_La_La%20(1).mp3', duration: '' },
     { slug: 'outskirts-of-town', title: 'Outskirts of Town', subtitle: '', genre: 'Rock', file: 'assets/audio/outskirts-of-town.mp3', duration: '5:56' },
     { slug: 'empty-places', title: 'Empty Places', subtitle: '', genre: 'Rock', file: 'assets/audio/empty-places.mp3', duration: '5:30' },
@@ -12,6 +13,7 @@ window.RYAN_CATALOG = {
     { slug: 'all-stars-no-audience', title: 'All Stars, No Audience', subtitle: '', genre: 'Avant-Garde', file: 'songs/All%20Stars%2C%20No%20Audience.wav', duration: '' }
   ],
   videos: [
+    { slug: 'ice-castles-from-the-sun-i-feel-fine', title: 'Ice Castles From The Sun (I Feel Fine)', subtitle: "Featured music video · Director's Cut", file: 'assets/video/ice-castles-from-the-sun-i-feel-fine-directors-cut.mp4', poster: 'assets/images/posters/ice-castles-from-the-sun-i-feel-fine.jpg', duration: '5:25', featured: true, flashWarning: true },
     { slug: 'the-deep-end-of-time', title: 'The Deep End of Time', subtitle: 'A tranquil, original piece', file: 'assets/video/the-deep-end-of-time.mp4', poster: 'assets/images/posters/the-deep-end-of-time.jpg', duration: '3:47' },
     { slug: 'me-and-the-devil-blues', title: 'Robert Johnson — Me and the Devil Blues', subtitle: 'Cover by Ryan Hall - 2025', file: 'assets/Robert_Johnson_Me_and_the_Devil_Blues_Ryan_Hall_GitHub.mp4', duration: '4:13' },
     {
