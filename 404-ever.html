@@ -203,6 +203,123 @@
         opacity: 1;
       }
     }
+
+    /* Easy2000 application menu. Kept local to the 404-EVER page. */
+    body.page-404-ever .easy2000-suite {
+      padding: 5px;
+      border: 2px solid;
+      border-color: #fff #404040 #404040 #fff;
+      background: #d4d0c8;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, .55);
+      scroll-margin-top: 86px;
+      color: #171717;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    body.page-404-ever .easy2000-suite > h2 {
+      margin: 0;
+      padding: 13px 16px;
+      border: 0;
+      font-family: var(--chicago);
+      font-size: clamp(23px, 3.2vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -.025em;
+    }
+
+    .easy2000-byline {
+      display: block;
+      margin-top: 7px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: clamp(13px, 1.6vw, 16px);
+      font-weight: normal;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+
+    .easy2000-intro {
+      margin: 0;
+      padding: 15px 15px 12px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .easy2000-menu {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 4px 10px 12px;
+      list-style: none;
+    }
+
+    .easy2000-menu > li { min-width: 0; }
+
+    .easy2000-app {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      align-items: start;
+      gap: 15px;
+      height: 100%;
+      padding: 20px 16px;
+      border: 2px solid;
+      border-color: #fff #808080 #808080 #fff;
+      background: #f5f1e7;
+      color: #171717;
+      text-decoration: none;
+    }
+
+    .easy2000-app:hover,
+    .easy2000-app:focus-visible {
+      background: #fffdf5;
+      outline: 2px solid #000080;
+      outline-offset: -5px;
+    }
+
+    .easy2000-app:active {
+      border-color: #808080 #fff #fff #808080;
+    }
+
+    .easy2000-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 2px solid;
+      border-color: #fff #808080 #808080 #fff;
+      background: #e2e5ef;
+      color: #000080;
+    }
+
+    .easy2000-icon svg { width: 30px; height: 30px; }
+
+    .easy2000-app h3 {
+      margin: 0 0 7px;
+      font-size: clamp(18px, 2.2vw, 22px);
+      line-height: 1.2;
+    }
+
+    .easy2000-app p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .easy2000-open {
+      display: inline-block;
+      margin-top: 13px;
+      color: #000080;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 700px) {
+      .easy2000-menu { grid-template-columns: 1fr; }
+      .easy2000-app { padding: 16px 12px; gap: 12px; }
+      body.page-404-ever .easy2000-suite > h2 { padding: 12px; }
+      .easy2000-intro { padding: 12px; }
+    }
   </style>
 </head>
 <body class="inner page-404-ever">
@@ -224,6 +341,64 @@
       <h1>404-EVER</h1>
       <p class="neon-warning" aria-label="Put on your 3-D glasses">PUT ON YOUR 3-D GLASSES</p>
     </header>
+
+
+    <section class="forever-section easy2000-suite" id="easy2000" aria-labelledby="easy2000-heading">
+      <h2 id="easy2000-heading">Easy2000 Freeware Media Suite <span class="easy2000-byline">by Webmaster RY2K - Tools Of The Free Internet</span></h2>
+      <p class="easy2000-intro">Make posters, music, videos, and photos. Free to use. No subscription or ChatGPT account required.</p>
+      <nav aria-label="Easy2000 freeware applications">
+        <ul class="easy2000-menu">
+          <li>
+            <a class="easy2000-app" href="https://postermaker.ryanhallguitar.com/">
+              <span class="easy2000-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="20" height="26"/><path d="M10 9h12M10 13h8M10 23l5-6 7 6M10 26h12"/></svg>
+              </span>
+              <div>
+                <h3>Postermaker</h3>
+                <p>Create posters, flyers, and artwork for bands, clubs, and events.</p>
+                <span class="easy2000-open">Open Postermaker <span aria-hidden="true">&rarr;</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="easy2000-app" href="https://easydaw2000.ryanhallguitar.com/">
+              <span class="easy2000-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13v6M9 8v16M14 3v26M19 10v12M24 6v20M29 13v6"/></svg>
+              </span>
+              <div>
+                <h3>EasyDAW2000</h3>
+                <p>Record, sequence, and mix music with instruments, beats, and track effects.</p>
+                <span class="easy2000-open">Open EasyDAW2000 <span aria-hidden="true">&rarr;</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="easy2000-app" href="https://easyvideo2000.ryanhallguitar.com/">
+              <span class="easy2000-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="26" height="22"/><path d="M3 11h26M3 21h26M9 5v6M16 5v6M23 5v6M9 21v6M16 21v6M23 21v6"/><path d="m13 13 6 3-6 3z" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <div>
+                <h3>EasyVideo2000</h3>
+                <p>Edit videos with multiple tracks, transitions, animation, and visual effects.</p>
+                <span class="easy2000-open">Open EasyVideo2000 <span aria-hidden="true">&rarr;</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="easy2000-app" href="https://snapshot2000.ryanhallguitar.com/">
+              <span class="easy2000-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h6l2-4h10l2 4h6v18H3z"/><circle cx="16" cy="18" r="6"/><path d="M24 12h2"/></svg>
+              </span>
+              <div>
+                <h3>SnapShot2000</h3>
+                <p>Edit photos with layers, retouching, color adjustments, and creative tools.</p>
+                <span class="easy2000-open">Open SnapShot2000 <span aria-hidden="true">&rarr;</span></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </section>
 
     <section class="forever-section" aria-labelledby="forever-gifs">
       <h2 id="forever-gifs">3-D Relaxation</h2>
