@@ -257,6 +257,18 @@
       outline: 3px solid #1555ad;
       outline-offset: 3px;
     }
+
+#epk-dialog:not([open]) {display:none}
+#epk-dialog {box-sizing:border-box;width:min(46rem,calc(100% - 1.5rem));max-height:85vh;max-height:85dvh;padding:0;border:3px outset #c5deee;background:#f2f8fb;color:#10243d;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;box-shadow:0 .75rem 2.5rem #0008}
+#epk-dialog::backdrop {background:#03101ccb}
+.epk-lead {display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);gap:1rem;align-items:start}
+.epk-lead figure {margin:0}
+.epk-lead img {width:100%;height:auto;display:block}
+.epk-lead figcaption {font-size:.78rem;margin-top:.3rem}
+.epk-tag {font-weight:bold;font-size:1.25rem}
+.epk-list li {margin-bottom:.75rem}
+.epk-download {display:inline-block;padding:.55rem .8rem;border:2px outset #8db5d1;background:#dbeefa;font-weight:bold}
+@media(max-width:400px){.epk-lead {grid-template-columns:minmax(0,5.25rem) minmax(0,1fr);gap:.65rem}}
   </style>
 </head>
 <body class="inner page-contact">
@@ -314,6 +326,7 @@
           <li><strong>Booking</strong><span>Solo, band, and special-performance inquiries.</span></li>
           <li><strong>Recording and collaboration</strong><span>Studio work, guest performances, and creative projects.</span></li>
           <li><strong><button type="button" id="press-media" class="press-media-button" aria-haspopup="dialog" aria-controls="press-media-dialog">Press and Media</button></strong><span>Press clippings, interviews, and media inquiries.</span></li>
+          <li><strong><button type="button" id="epk" class="press-media-button" aria-haspopup="dialog" aria-controls="epk-dialog">Electronic Press Kit (EPK)</button></strong><span>Artist bio, selected appearances, live clips, and <a href="assets/press/ryan-hall-epk.pdf" download="Ryan-Hall-EPK.pdf">PDF download</a>.</span></li>
           <li><strong>Email</strong><span><a href="mailto:floydclaptonblues@yahoo.com">floydclaptonblues@yahoo.com</a></span></li>
         </ul>
       </article>
@@ -363,17 +376,50 @@
           </div>
     </div>
   </dialog>
+  <dialog id="epk-dialog" aria-labelledby="epk-title">
+    <header class="press-media-titlebar">
+      <h2 id="epk-title">Electronic Press Kit</h2>
+      <form method="dialog"><button class="press-media-close" type="submit" autofocus>Close</button></form>
+    </header>
+    <div class="press-media-content">
+<div class="epk-lead">
+  <figure><img src="assets/images/photos/1000020267.jpg" alt="Ryan Hall seated with a black electric guitar" width="720" height="1080" loading="lazy"><figcaption>Eric Gabriel · Los Angeles, 2017</figcaption></figure>
+  <div><p class="epk-tag">Ryan Hall / Woody’s Rampage</p>
+    <p>Ryan Hall is a New Orleans-based guitarist, singer, songwriter and Hammond organ player. He started playing with Big Al Carson and Patrick Williams at 13. His band Woody’s Rampage carries that blues foundation into rock, while his recordings also explore psychedelic guitar, trip-hop and ambient textures.</p>
+    <p><a class="epk-download" href="assets/press/ryan-hall-epk.pdf" download="Ryan-Hall-EPK.pdf">Download EPK (PDF)</a></p>
+    <p><a href="mailto:floydclaptonblues@yahoo.com">floydclaptonblues@yahoo.com</a></p>
+  </div>
+</div>
+<h3>Selected appearances</h3><ul class="epk-list"><li><strong>French Quarter Festival · New Orleans, 2022</strong><br>Billed as Ryan Hall on April 23.<br><a href="https://www.fox8live.com/2022/02/15/french-quarter-fest-2022-see-day-by-day-lineup/">Published festival lineup</a></li><li><strong>Voodoo Music + Arts Experience · New Orleans, 2019</strong><br>House of Blues stage in City Park, October 25. The festival grid bills Ryan from 6:45 to 8 p.m., the same evening Guns N’ Roses headlined the Altar stage.<br><a href="https://static.whereyat.com/whereyatcom_470240453.pdf#page=1">Original festival grid (PDF)</a></li><li><strong>WinStar World Casino · Oklahoma, 2014–2019</strong><br>Regular Woody’s Rampage engagements in the Palladium Sports Lounge.<br><a href="https://web.archive.org/web/20150318013851/http://www.winstarworldcasino.com/event/april-palladium-sports-lounge-schedule/">WinStar’s archived schedule</a></li><li><strong>House of Blues · Las Vegas</strong><br>Performances at Mandalay Bay, with Crossroads appearances listed in 2015 and a New Year’s Eve billing in 2017 as the Ryan Hall Zydeco Band.<br><a href="https://neon.reviewjournal.com/entertainment/new-years-eve-in-vegas/23-new-years-eve-parties-on-the-las-vegas-strip/">Las Vegas Review-Journal</a></li><li><strong>Woody’s Rampage · Slovenia, 2015</strong><br>Ljubljana’s Etno Klub Zlati zob and the Moto Klub Brda rally in Vipolže, where the municipal paper covered the band’s American blues set.<br><a href="https://www.obcina-brda.si/file/1568440106295706_briski-casnik-jesen-2015-st.80.pdf#page=46">Briški časnik recap (PDF)</a></li><li><strong>Live in Italy · 2017 and 2022</strong><br>“Hey Joe” in Acquapendente and “House of the Rising Sun” in Lucera, both captured on video.<br><a href="https://ryanhallguitar.com/assets/video/Ryan_Hall_House_Of_The_Rising_Sun_Italy_2022_Under_25MB.mp4">Watch the Lucera performance</a></li></ul>
+<h3>Listen and watch</h3><ul class="epk-list"><li><a href="https://ryanhallguitar.com/songs/curtain-call-blues.html">Curtain Call Blues</a><br><small>Original song</small></li><li><a href="https://ryanhallguitar.com/assets/video/ice-castles-from-the-sun-i-feel-fine-directors-cut.mp4">Ice Castles From The Sun (I Feel Fine)</a><br><small>Director’s Cut · music video · flashing imagery</small></li><li><a href="https://ryanhallguitar.com/assets/video/Hey_Joe_Live_Italy_Balanced_Under_25MB.mp4">Hey Joe</a><br><small>Live band · Acquapendente, Italy</small></li><li><a href="https://ryanhallguitar.com/assets/Robert_Johnson_Me_and_the_Devil_Blues_Ryan_Hall_GitHub.mp4">Me and the Devil Blues</a><br><small>Robert Johnson cover</small></li></ul>
+<h3>Selected recordings</h3><p>Selected recordings include Woody’s Rampage’s On the Rays of the Sun and Big Easy Homeboy, and Hall’s originals “Curtain Call Blues,” “Outskirts of Town,” “Empty Places” and “Ice Castles From The Sun (I Feel Fine).”</p>
+<h3>Booking</h3><p>Solo guitar and vocals, full band, and recording or collaboration inquiries.</p>
+<p><a href="https://ryanhallguitar.com/contact.html#press-media">More press clippings</a> · <a href="https://ryanhallguitar.com/assets/images/photos/1000020267.jpg">View full-size portrait</a></p>
+    </div>
+  </dialog>
   <script>
     (() => {
       const trigger = document.getElementById('press-media');
       const dialog = document.getElementById('press-media-dialog');
+      const epkTrigger = document.getElementById('epk');
+      const epkDialog = document.getElementById('epk-dialog');
       const openPress = () => {
+        if (epkDialog.open) epkDialog.close();
         if (!dialog.open) dialog.showModal();
       };
+      const openEpk = () => {
+        if (dialog.open) dialog.close();
+        if (!epkDialog.open) epkDialog.showModal();
+      };
+      epkTrigger.addEventListener('click', openEpk);
+      epkDialog.addEventListener('close', () => {
+        if (!dialog.open) epkTrigger.focus({ preventScroll: true });
+      });
       trigger.addEventListener('click', openPress);
-      dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+      dialog.addEventListener('close', () => { if (!epkDialog.open) trigger.focus({ preventScroll: true }); });
       const openFromLink = () => {
         if (window.location.hash === '#press-media') openPress();
+        if (window.location.hash === '#epk') openEpk();
       };
       window.addEventListener('hashchange', openFromLink);
       openFromLink();
