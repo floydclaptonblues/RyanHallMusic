@@ -208,6 +208,55 @@
         background: rgba(8, 145, 170, .42) !important;
       }
     }
+
+    .press-media-button, .press-media-close {
+      font: inherit;
+      color: #071f48;
+      background: #e6f4fb;
+      border: 2px outset #c5deee;
+      padding: .5rem .85rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    #press-media-dialog {
+      box-sizing: border-box;
+      width: min(44rem, calc(100% - 1.5rem));
+      max-height: 85vh;
+      max-height: 85dvh;
+      padding: 0;
+      border: 3px outset #c5deee;
+      background: #f2f8fb;
+      color: #10243d;
+      box-shadow: 0 .75rem 2.5rem #0008;
+      overflow: auto;
+      overscroll-behavior: contain;
+      overflow-wrap: anywhere;
+    }
+    #press-media-dialog::backdrop { background: #03101ccb; }
+    .press-media-titlebar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem 1rem;
+      padding: .55rem .8rem;
+      background: linear-gradient(90deg, #000080, #1367a3);
+      color: white;
+    }
+    .press-media-titlebar h2, .press-media-titlebar form { margin: 0; }
+    .press-media-titlebar h2 { font: bold 1.15rem var(--chicago); }
+    .press-media-content { padding: .75rem clamp(.85rem, 4vw, 1.6rem) 1.25rem; line-height: 1.5; }
+    .press-media-content h3 { margin: 1.2rem 0 .35rem; }
+    .press-media-content h4 { margin: .8rem 0 .15rem; }
+    .press-media-content p, .press-media-content ul { margin: .2rem 0 .6rem; }
+    .press-media-content ul { padding-inline-start: 1.35em; }
+    .press-media-content a { color: #06367e; text-decoration: underline; }
+    :is(.press-media-button, .press-media-close, .press-media-content a):focus-visible {
+      outline: 3px solid #1555ad;
+      outline-offset: 3px;
+    }
   </style>
 </head>
 <body class="inner page-contact">
@@ -264,12 +313,72 @@
         <ul class="contact-list">
           <li><strong>Booking</strong><span>Solo, band, and special-performance inquiries.</span></li>
           <li><strong>Recording and collaboration</strong><span>Studio work, guest performances, and creative projects.</span></li>
-          <li><strong>Press and media</strong><span>Interviews, features, and related requests.</span></li>
+          <li><strong><button type="button" id="press-media" class="press-media-button" aria-haspopup="dialog" aria-controls="press-media-dialog">Press and Media</button></strong><span>Press clippings, interviews, and media inquiries.</span></li>
           <li><strong>Email</strong><span><a href="mailto:floydclaptonblues@yahoo.com">floydclaptonblues@yahoo.com</a></span></li>
         </ul>
       </article>
     </section>
   </main>
+
+
+  <dialog id="press-media-dialog" aria-labelledby="press-media-title">
+    <header class="press-media-titlebar">
+      <h2 id="press-media-title">Press and Media</h2>
+      <form method="dialog"><button class="press-media-close" type="submit" autofocus>Close</button></form>
+    </header>
+    <div class="press-media-content">
+          <p>Newspaper coverage and concert listings for Ryan Hall and Woody’s Rampage.</p>
+          <h3>Slovenia</h3>
+          <div>
+            <h4>Vipolže: Moto Klub Brda rally <small>(October 10, 2015)</small></h4>
+            <p>Lucija Prinčič Terpin’s recap describes Woody’s Rampage playing American blues at the club’s 24th international gathering.</p>
+            <ul>
+              <li><a href="https://www.obcina-brda.si/file/1568440106295706_briski-casnik-jesen-2015-st.80.pdf#page=46"><u>Read Briški časnik (print page 44, PDF)</u></a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Ljubljana: Etno Klub Zlati zob <small>(October 8, 2015)</small></h4>
+            <p>Rockline’s concert preview bills Woody’s Rampage with special guests and traces the Slovenia invitation to an encounter at Umbria Jazz in Perugia.</p>
+            <ul>
+              <li><a href="https://www.rockline.si/woodys-rampage-s-posebnimi-gosti-cetrtek-08-10-2015-ljubljana-etno-klub-zlati-zob/"><u>Read the Rockline preview</u></a></li>
+            </ul>
+          </div>
+          <h3>United States</h3>
+          <div>
+            <h4>Las Vegas: House of Blues at Mandalay Bay <small>(2015 and 2017)</small></h4>
+            <p>A 2015 entertainment calendar lists three May dates at Crossroads. The Las Vegas Review-Journal lists the Ryan Hall Zydeco Band for Paint the Quarter Gold on December 31, 2017.</p>
+            <ul>
+              <li><a href="https://www.vegas24seven.com/house-of-blues-las-vegas-entertainment-calendar-56/"><u>Read the May 2015 Vegas24Seven calendar</u></a></li>
+              <li><a href="https://neon.reviewjournal.com/entertainment/new-years-eve-in-vegas/23-new-years-eve-parties-on-the-las-vegas-strip/"><u>Read the Las Vegas Review-Journal listing</u></a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Thackerville, Oklahoma: WinStar World Casino <small>(2015)</small></h4>
+            <p>WinStar’s archived calendars advertise Woody’s Rampage at the Palladium Sports Lounge.</p>
+            <ul>
+              <li><a href="https://web.archive.org/web/20150318013851/http://www.winstarworldcasino.com/event/april-palladium-sports-lounge-schedule/"><u>View WinStar’s April schedule (Wayback Machine)</u></a></li>
+              <li><a href="https://web.archive.org/web/20150910081944/http://www.winstarworldcasino.com/event/october-palladium-event-schedule-template/"><u>View WinStar’s October schedule (Wayback Machine)</u></a></li>
+              <li><a href="https://web.archive.org/web/20150908061200/http://www.winstarworldcasino.com/event/november-palladium-event-schedule/"><u>View WinStar’s November schedule (Wayback Machine)</u></a></li>
+            </ul>
+          </div>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const trigger = document.getElementById('press-media');
+      const dialog = document.getElementById('press-media-dialog');
+      const openPress = () => {
+        if (!dialog.open) dialog.showModal();
+      };
+      trigger.addEventListener('click', openPress);
+      dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+      const openFromLink = () => {
+        if (window.location.hash === '#press-media') openPress();
+      };
+      window.addEventListener('hashchange', openFromLink);
+      openFromLink();
+    })();
+  </script>
 
   <footer class="site-footer">Ryan Hall · <span data-year></span></footer>
   <script src="assets/js/common.js?v=20260717-1"></script>
