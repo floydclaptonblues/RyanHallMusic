@@ -316,11 +316,66 @@
       text-underline-offset: 3px;
     }
 
+    body.page-404-ever .easy2000-worlds-launch {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 20px;
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 104px;
+      margin: 18px 0 34px;
+      padding: 20px 24px;
+      border: 4px solid;
+      border-color: #fffdf7 #55515b #55515b #fffdf7;
+      background: linear-gradient(180deg, rgba(246, 239, 228, .91), rgba(199, 191, 207, .85));
+      box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #8b8292, 3px 3px 0 rgba(0, 0, 0, .55);
+      color: #241c39;
+      font-family: Tahoma, Arial, sans-serif;
+      text-align: left;
+      text-decoration: none;
+      scroll-margin-top: 86px;
+    }
+
+    .easy2000-worlds-launch .easy2000-icon {
+      width: 56px;
+      height: 56px;
+      background: #e2deee;
+      color: #353069;
+    }
+
+    .easy2000-worlds-launch .easy2000-icon svg { width: 36px; height: 36px; }
+    .easy2000-launch-title { display: block; font-size: clamp(20px, 2.7vw, 29px); font-weight: bold; line-height: 1.2; }
+    .easy2000-launch-detail { display: block; margin-top: 7px; font-size: 14px; line-height: 1.5; }
+    .easy2000-launch-arrow { font-size: 34px; line-height: 1; }
+
+    body.page-404-ever .easy2000-worlds-launch:hover,
+    body.page-404-ever .easy2000-worlds-launch:focus-visible {
+      background: linear-gradient(180deg, #fff7e7, #e4d8eb);
+      color: #17102b;
+    }
+
+    body.page-404-ever .easy2000-worlds-launch:focus-visible {
+      outline: 3px solid #ffe7a3;
+      outline-offset: 4px;
+    }
+
+    body.page-404-ever .easy2000-worlds-launch:active {
+      border-color: #55515b #fffdf7 #fffdf7 #55515b;
+      box-shadow: inset 2px 2px 3px rgba(0, 0, 0, .25);
+    }
+
     @media (max-width: 700px) {
       .easy2000-menu { grid-template-columns: 1fr; }
       .easy2000-app { padding: 16px 12px; gap: 12px; }
       body.page-404-ever .easy2000-suite > h2 { padding: 12px; }
       .easy2000-intro { padding: 12px; }
+      body.page-404-ever .easy2000-worlds-launch { grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 12px; padding: 18px 14px; }
+      .easy2000-worlds-launch .easy2000-icon { width: 44px; height: 44px; }
+      .easy2000-worlds-launch .easy2000-icon svg { width: 28px; height: 28px; }
+      .easy2000-launch-title { font-size: clamp(18px, 5vw, 23px); overflow-wrap: anywhere; }
+      .easy2000-launch-detail { font-size: 13px; }
+      .easy2000-launch-arrow { font-size: 24px; }
     }
   </style>
 </head>
@@ -398,21 +453,20 @@
               </div>
             </a>
           </li>
-          <li>
-            <a class="easy2000-app" href="https://easy3dmaker2000.productivetulip1.chatgpt.site/">
-              <span class="easy2000-icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 26 10 12l5 8 6-14 8 20H3Z"/><circle cx="8" cy="6" r="3"/><path d="m21 6 2 14 6 6M10 12l2 14"/></svg>
-              </span>
-              <div>
-                <h3>Easy3DMaker2000</h3>
-                <p>Build and sculpt 3D worlds, arrange objects, draw camera paths, and render flyover movies. Includes an offline download.</p>
-                <span class="easy2000-open">Open Easy3DMaker2000</span>
-              </div>
-            </a>
-          </li>
         </ul>
       </nav>
     </section>
+
+    <a class="easy2000-worlds-launch" id="easy3dmaker2000" href="https://easy3dmaker2000.ryanhallguitar.com/">
+      <span class="easy2000-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 26 10 12l5 8 6-14 8 20H3Z"/><circle cx="8" cy="6" r="3"/><path d="m21 6 2 14 6 6M10 12l2 14"/></svg>
+      </span>
+      <span>
+        <span class="easy2000-launch-title">Open Easy3DMaker2000</span>
+        <span class="easy2000-launch-detail">Build 3D worlds. Sculpt landscapes. Animate camera flights. By Webmaster RY2K.</span>
+      </span>
+      <span class="easy2000-launch-arrow" aria-hidden="true">&rarr;</span>
+    </a>
 
     <section class="forever-section" aria-labelledby="forever-gifs">
       <h2 id="forever-gifs">3-D Relaxation</h2>
