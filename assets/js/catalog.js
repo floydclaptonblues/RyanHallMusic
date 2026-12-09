@@ -1,6 +1,6 @@
 window.RYAN_CATALOG = {
   music: [
-    { slug: 'ice-castles-from-the-sun-i-feel-fine', title: 'Ice Castles From The Sun (I Feel Fine)', subtitle: 'Funky Guitar Remix · Original WAV', genre: 'Rock', file: 'assets/audio/ice-castles-from-the-sun-i-feel-fine.wav', duration: '5:19' },
+    { slug: 'ice-castles-from-the-sun-i-feel-fine', title: 'Ice Castles From The Sun (I Feel Fine)', subtitle: 'Funky Guitar Remix · Final Mix', genre: 'Rock', file: 'assets/audio/ice-castles-from-the-sun-final-mix.wav', duration: '5:19' },
     { slug: 'marigolds-fa-la-la', title: 'Marigolds (Fa La La)', subtitle: 'A song of voices, whistles, one synthesizer, and a nylon-string guitar', genre: 'Psychedelic Rock', file: 'songs/Marigolds_Fa_La_La%20(1).mp3', duration: '' },
     { slug: 'outskirts-of-town', title: 'Outskirts of Town', subtitle: '', genre: 'Rock', file: 'assets/audio/outskirts-of-town.mp3', duration: '5:56' },
     { slug: 'empty-places', title: 'Empty Places', subtitle: '', genre: 'Rock', file: 'assets/audio/empty-places.mp3', duration: '5:30' },
