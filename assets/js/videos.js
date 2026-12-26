@@ -1,5 +1,6 @@
 (() => {
-  const catalog = window.RYAN_CATALOG.videos;
+  // The interactive feature above the grid replaces the separate legacy video listing.
+  const catalog = window.RYAN_CATALOG.videos.filter((item) => item.slug !== 'the-deep-end-of-time');
   const grid = document.getElementById('video-grid');
   const dialog = document.getElementById('video-dialog');
   const video = document.getElementById('dialog-video');
