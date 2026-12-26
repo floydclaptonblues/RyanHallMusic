@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Deep End of Time</title>
+<meta name="description" content="The Deep End of Time: an interactive 3D film by Ryan Hall. Watch the cinematic journey, explore the world, and ride a Pteranodon through space. Made with the Easy3D suite.">
+<style>
+:root{--g:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#0a49c8;color:#000;font:13px/1.4 Tahoma,Verdana,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+#view,#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+.win{position:absolute;background:var(--g);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #dfdfdf;padding:3px}
+.bar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:4px 8px}
+button{font:inherit;color:#000;background:var(--g);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh);min-height:36px;padding:5px 14px;cursor:pointer;touch-action:manipulation}
+button:active,button[aria-pressed=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px var(--sh)}
+button[aria-pressed=true]{background:#dedede;font-weight:bold}
+button:disabled{color:var(--sh)}
+button:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+#loading{left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,88vw)}
+#loading p{margin:12px 8px 8px}
+.trough{margin:0 8px 12px;height:22px;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);background:#fff;padding:2px}
+#loadBar{height:100%;width:0;background:repeating-linear-gradient(90deg,#000080 0 9px,#fff 9px 11px)}
+#title{left:50%;bottom:8vh;transform:translateX(-50%);width:min(380px,90vw)}
+#title p,#fin p{margin:12px 10px}
+.row{display:flex;gap:6px;margin:0 8px 10px;flex-wrap:wrap}
+.row button{flex:1}
+#panel{left:12px;top:12px;width:236px}
+#panel .row{margin:7px 4px 5px}
+#panel button{min-width:0;padding-left:9px;padding-right:9px;flex:1 1 auto;white-space:nowrap}
+#panel{width:auto;max-width:94vw}
+#panel p{max-width:250px}
+#ride{left:12px;top:12px;max-width:94vw}
+#ride .row{margin:7px 4px 5px}
+#ride button{flex:1 1 auto;padding-left:9px;padding-right:9px;white-space:nowrap}
+#ride p{margin:0 6px 6px;font-size:12px;color:#222;max-width:270px}
+#flap{position:absolute;right:22px;bottom:34px;width:92px;height:92px;border-radius:50%;font-weight:bold;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(pointer:fine){#flap{display:none}}
+#panel p{margin:0 6px 6px;font-size:12px;color:#222}
+#fin{left:50%;bottom:7vh;transform:translateX(-50%);width:min(340px,90vw)}
+#words{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);width:min(900px,90vw);text-align:center;color:#fff;font:400 clamp(20px,3vw,34px)/1.35 Georgia,"Times New Roman",serif;text-shadow:0 1px 3px #000,0 0 18px #000a;opacity:0;transition:opacity .35s;pointer-events:none;margin:0;text-wrap:balance}
+#words.on{opacity:1}
+#words.far{bottom:44vh;font:400 clamp(15px,1.9vw,22px)/1.6 "Courier New",monospace;letter-spacing:.12em;color:#b9c4ff;text-shadow:0 0 14px #7a8cff;transition:opacity 1.1s}
+#words.far.on{opacity:.82}
+#dark{position:absolute;inset:0;background:#04030c;opacity:0;pointer-events:none}
+#stick{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border:2px solid #fff9;border-radius:50%;pointer-events:none}
+#nub{position:absolute;left:30px;top:30px;width:40px;height:40px;border-radius:50%;background:#fffa}
+.bare #panel,.bare #ride{display:none}
+@media(pointer:coarse){button{min-height:44px}.keys{display:none}}
+@media(pointer:fine){.thumbs{display:none}}
+#site-nav{position:absolute;top:12px;right:12px;z-index:9;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:48vw}
+#site-nav a,#site-nav button{display:inline-flex;align-items:center;justify-content:center;background:var(--g);color:#000;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh);font:inherit;text-decoration:none;padding:6px 10px;min-height:36px}
+#site-nav a:focus-visible,#site-nav button:focus-visible{outline:2px dotted #000;outline-offset:-5px}
+.bare #site-nav{display:none}
+#title .credit{font-size:12px;color:#232323}
+@media(max-width:650px){#site-nav{top:auto;right:auto;left:8px;bottom:max(8px,env(safe-area-inset-bottom));max-width:65vw}#site-nav a,#site-nav button{min-height:44px;padding:5px 8px}#title,#fin{bottom:calc(60px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<main id="view" aria-label="3D scene"></main>
+<nav id="site-nav" aria-label="Experience controls"><a href="../videos.html">Videos</a><button id="site-fullscreen" type="button" aria-pressed="false" hidden>Fullscreen</button></nav>
+<audio id="voice" preload="auto"></audio>
+<audio id="song" preload="auto"></audio>
+<div id="dark" aria-hidden="true"></div>
+<p id="words" aria-live="polite"></p>
+<section class="win" id="loading" role="status"><div class="bar">The Deep End of Time</div><p id="loadText">Starting…</p><div class="trough"><div id="loadBar"></div></div></section>
+<section class="win" id="title" hidden><div class="bar">The Deep End of Time</div><p>Plays by itself. Take over the walk at any time.</p><p class="credit">An interactive film by Ryan Hall. Music: <em>It’s 1996 Again and the Sky Is Blue</em>. Made with Easy3DCharacter2000 and Easy3DMaker2000.</p><div class="row"><button id="begin">Begin</button></div></section>
+<section class="win" id="panel" aria-label="Camera" hidden><div class="bar">The Deep End of Time</div>
+  <div class="row"><button id="auto" aria-pressed="true">Film</button><button id="manual" aria-pressed="false">Walk</button><button id="restart">Restart</button><button id="music" aria-pressed="true">Music</button></div>
+  <div class="row"><button id="fly2" hidden>Ride a Pteranodon</button></div>
+  <p class="keys">W A S D walk · Shift run · drag to look · M music · H hides this</p><p class="thumbs">Left thumb walks, right thumb looks.</p></section>
+<section class="win" id="fin" hidden><div class="bar">The Deep End of Time</div><div class="row" style="margin-top:10px"><button id="again">Play again</button><button id="stay">Stay here</button></div><div class="row"><button id="fly">Ride a Pteranodon through space</button></div></section>
+<section class="win" id="ride" aria-label="The ride" hidden><div class="bar">Pteranodon</div>
+  <div class="row"><button id="land">Land</button><button id="eyes" aria-pressed="false">His eyes</button><button id="music2" aria-pressed="true">Music</button></div>
+  <p class="keys">Arrows or W A S D steer · Space flaps faster · Shift slows · drag to look · C his eyes · H hides this</p><p class="thumbs">Left thumb steers. Right thumb looks. Hold Flap to go faster.</p></section>
+<button id="flap" hidden>Flap</button>
+<div id="stick" hidden><div id="nub"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js"></script>
+<script src="js/maker-noise.js"></script>
+<script src="js/world.js"></script>
+<script src="js/people.js"></script>
+<script src="js/void.js"></script>
+<script src="js/black-hole.js"></script>
+<script src="js/ride.js"></script>
+<script src="js/main.js"></script>
+<script>
+(() => {
+  const button = document.getElementById('site-fullscreen');
+  if (!document.documentElement.requestFullscreen || !document.exitFullscreen) return;
+  button.hidden = false;
+  const sync = () => {
+    const active = Boolean(document.fullscreenElement);
+    button.textContent = active ? 'Exit fullscreen' : 'Fullscreen';
+    button.setAttribute('aria-pressed', String(active));
+  };
+  document.addEventListener('fullscreenchange', sync);
+  button.addEventListener('click', async () => {
+    try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+    catch (error) { button.title = 'Fullscreen is unavailable in this browser.'; }
+    sync();
+  });
+})();
+</script>
+</body>
+</html>
